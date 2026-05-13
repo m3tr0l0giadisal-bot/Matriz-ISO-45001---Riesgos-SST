@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Matriz SST - Metrologia</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="brandbar">
+      <div class="brand-title">
+        <span class="brand-icon" aria-hidden="true">⚖</span>
+        <span>Grupo Disal - Metrología</span>
+      </div>
+      <div class="brand-user">
+        <span class="role-badge">Administrador</span>
+        <span>m3tr0l0giadisal@gmail.com</span>
+        <button class="logout-button" type="button">Salir</button>
+      </div>
+    </header>
+
+    <section class="topbar">
+      <div>
+        <p class="section-label">ISO 45001 · SST</p>
+        <h1>Matriz de peligros y evaluación de riesgos</h1>
+        <p class="subtitle">Puesto de Metrología · Gerencia de Control y Aseguramiento de la Calidad</p>
+      </div>
+      <div class="top-actions">
+        <button id="resetFilters" class="ghost-button" type="button">Limpiar filtros</button>
+        <button id="exportCsv" class="primary-button" type="button">Exportar vista</button>
+      </div>
+    </section>
+
+    <main class="shell">
+      <aside class="filters" aria-label="Filtros de matriz SST">
+        <div class="filter-head">
+          <h2>Filtros</h2>
+          <span id="activeCount">0 activos</span>
+        </div>
+        <label>
+          Actividad
+          <select id="filterActividad"></select>
+        </label>
+        <label>
+          Tipo de peligro
+          <select id="filterTipoPeligro"></select>
+        </label>
+        <label>
+          Nivel inicial
+          <select id="filterNivel"></select>
+        </label>
+        <label>
+          Emergencia
+          <select id="filterEmergencia">
+            <option value="">Todos</option>
+            <option value="SI">Con potencial de emergencia</option>
+            <option value="NO">Sin emergencia</option>
+          </select>
+        </label>
+        <label>
+          Busqueda
+          <input id="searchBox" type="search" placeholder="Peligro, riesgo, accion, control">
+        </label>
+      </aside>
+
+      <section class="content">
+        <section class="summary-grid" aria-label="Indicadores principales">
+          <article class="metric">
+            <span>Riesgos evaluados</span>
+            <strong id="kpiTotal">0</strong>
+            <small>Vista filtrada</small>
+          </article>
+          <article class="metric danger">
+            <span>Significativos</span>
+            <strong id="kpiSignificativo">0</strong>
+            <small id="pctSignificativo">0%</small>
+          </article>
+          <article class="metric warn">
+            <span>Moderados</span>
+            <strong id="kpiModerado">0</strong>
+            <small id="pctModerado">0%</small>
+          </article>
+          <article class="metric ok">
+            <span>Tolerables</span>
+            <strong id="kpiTolerable">0</strong>
+            <small id="pctTolerable">0%</small>
+          </article>
+          <article class="metric neutral">
+            <span>Emergencias</span>
+            <strong id="kpiEmergencia">0</strong>
+            <small>Riesgos marcados</small>
+          </article>
+        </section>
+
+        <section class="analysis-grid">
+          <article class="panel state-panel">
+            <div class="panel-title">
+              <div>
+                <p class="section-label">Distribucion</p>
+                <h2>Nivel de riesgo inicial</h2>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="levelDonut" width="280" height="280" aria-label="Distribucion por nivel de riesgo"></canvas>
+              <div id="levelLegend" class="legend"></div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-title">
+              <div>
+                <p class="section-label">Peligros</p>
+                <h2>Tipos de peligro</h2>
+              </div>
+            </div>
+            <canvas id="typeChart" height="260" aria-label="Tipos de peligro"></canvas>
+          </article>
+
+          <article class="panel wide">
+            <div class="panel-title">
+              <div>
+                <p class="section-label">Prioridad</p>
+                <h2>Riesgos con mayor valoración</h2>
+              </div>
+              <span id="priorityCount" class="count-chip">0 riesgos</span>
+            </div>
+            <div id="priorityList" class="priority-list"></div>
+          </article>
+
+          <article class="panel wide">
+            <div class="panel-title">
+              <div>
+                <p class="section-label">Controles</p>
+                <h2>Acciones existentes por categoría</h2>
+              </div>
+            </div>
+            <canvas id="controlsChart" height="260" aria-label="Acciones existentes"></canvas>
+          </article>
+        </section>
+
+        <section class="panel table-panel">
+          <div class="panel-title">
+            <div>
+              <p class="section-label">Detalle</p>
+              <h2>Matriz del puesto</h2>
+            </div>
+            <span id="rowCount" class="count-chip">0 registros</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Actividad</th>
+                  <th>Tipo</th>
+                  <th>Peligro</th>
+                  <th>Riesgo</th>
+                  <th>P x C</th>
+                  <th>Nivel</th>
+                  <th>Remanente</th>
+                  <th>Controles existentes</th>
+                </tr>
+              </thead>
+              <tbody id="riskTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="data/matriz-metrologia.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
